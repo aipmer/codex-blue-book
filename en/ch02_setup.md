@@ -1,7 +1,7 @@
 ---
-title: "Ch.02 Cross-Device Control: Codex CLI 0.172 & Multi-Surface Setup | Codex Blue Book"
-description: "Set up Codex CLI 0.172.0 with GPT-6.2 Sol, spending guardrails, Codex Switch multi-provider failover, and ChatGPT Desktop Code Mode permissions."
-lastUpdated: 2026-11-26
+title: "Ch.02 Cross-Device Control: Codex CLI 0.179 & Multi-Surface Setup | Codex Blue Book"
+description: "Set up Codex CLI 0.179.0 with GPT-6.2 Sol, spending guardrails, Codex Switch multi-provider failover, and ChatGPT Desktop Code Mode permissions."
+lastUpdated: 2026-12-20
 ---
 
 [Index](/en/) | [Prev (Ch.01)](./ch01_mindset.md) | [Next (Ch.03)](./ch03_sandbox.md) | [中文版](../chapters/ch02_setup.md)
@@ -9,7 +9,7 @@ lastUpdated: 2026-11-26
 # Ch.02 Cross-Device Control: Building Your Codex Multi-Surface Productivity Matrix
 
 > **The Real Problem**: Beginners rush to prompt AI while local Node dependencies, outdated clients, and OS permissions fail, causing endless terminal errors and burning tokens.  
-> **Tangible Output & Takeaway**: November 2026 CLI 0.172.0 setup and version check, ChatGPT Desktop Code Mode & Computer Use permissions setup, and cross-device checklist.
+> **Tangible Output & Takeaway**: December 2026 CLI 0.179.0 setup and version check, ChatGPT Desktop Code Mode & Computer Use permissions setup, and cross-device checklist.
 > **Viral Screenshot Quote**: *"First stabilize your cockpit before asking AI to code. Don't let local setup errors burn your precious token budget."*
 
 Many newcomers prompt Codex to build a full feature on day one, only to burn tens of thousands of tokens on broken Node versions or missing OS permissions. Stabilizing your local cockpit comes first.
@@ -44,7 +44,7 @@ You do not need complex network tunneling on day one. Follow these 3 steps to ru
    ```
    A browser window will open automatically. Sign in with your ChatGPT account to bind.
 2. **Step 2: Check the Version and Choose a Current Model**
-   Run `codex --version` first. At this edition's November 26, 2026 cutoff, the official changelog lists CLI `0.172.0` (with thread-link navigation, slash-command Tab completion, and lazy stdio MCP startup); your local version may differ. [Changelog](https://learn.chatgpt.com/docs/changelog)
+   Run `codex --version` and check the [release notes](https://learn.chatgpt.com/docs/changelog). Version `0.179.0`, released December 17, lets you expand grouped commands individually. Check `/status` and `/model` after upgrading.
    If your account has access, start with GPT-6.2 Sol without overwriting an existing `~/.codex/config.toml`:
    ```bash
    codex --version
@@ -180,7 +180,9 @@ To allow the agent to visually inspect your screen, grant two permissions under 
 | `--full-auto` prints a deprecation warning | The old call remains a compatibility path | Use `--sandbox workspace-write` for new non-interactive runs |
 | `SyntaxError: Unexpected token ...` (Node error) | Node.js version is older than 20 | Run `node -v`; upgrade using `nvm use 20` or `nvm install 20` |
 | `Permission denied: Screen Recording` | Missing macOS screen permissions | Toggle ChatGPT under "System Settings -> Privacy & Security -> Screen Recording" and restart |
-| `gpt-5.4` or `gpt-5.6` is unavailable with Codex sign-in | `gpt-5.4` retired Aug 31, 2026; `gpt-5.6` retires Dec 23, 2026 | Select `gpt-6.2-sol` or `gpt-6.1-terra` when your account has access | ---
+| `gpt-5.4` or `gpt-5.6` is unavailable with Codex sign-in | `gpt-5.4` retired Aug 31, 2026; `gpt-5.6` retires Dec 23, 2026 | Select `gpt-6.2-sol` or `gpt-6.1-terra` when your account has access |
+
+---
 
 [Index](/en/) | [Prev (Ch.01)](./ch01_mindset.md) | [Next (Ch.03)](./ch03_sandbox.md) | [中文版](../chapters/ch02_setup.md)
 

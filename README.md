@@ -4,8 +4,8 @@
 
 [在线沉浸阅读 (book.pmer.cn/codex/)](https://book.pmer.cn/codex/) | [下载中文版 PDF](./codex_blue_book_zh.pdf) | [Download English PDF](./codex_blue_book_en.pdf) | [AI 协作规则生成器](https://book.pmer.cn/generator) | [English Version](#english-version)
 
-> **版本 v1.5.0 · 资料核对至 2026 年 11 月 26 日**  
-> 聚焦深度推理、科研计算、复杂后端与运维排错，涵盖 GPT-6.2 Astra/Sol、GPT-6.1 Terra、Codex CLI 0.172.0 与从 0 到 1 的端到端工程交付。
+> **版本 v1.5.0 · 更新于 2026年12月29日**
+> 聚焦深度推理、科研计算、复杂后端与运维排错，涵盖 GPT-6.3 Astra / GPT-6.2 Sol、GPT-6.1 Terra、Codex CLI 0.179.0 与从 0 到 1 的端到端工程交付。
 >
 > 本指南为 [pmer.cn](https://pmer.cn) 主理人 Hunk Wu（[@ai_pmer](https://x.com/ai_pmer)）独立编写的开源工程实战手册，非官方出版物。
 
@@ -26,6 +26,7 @@
 - [Ch.11 触角延伸：Expo 跨端原生 App 开发与云端打包](./chapters/ch11_expo_mobile.md)
 - [Ch.12 终局思考：独立开发者如何打造自动化商业飞轮](./chapters/ch12_commercialization.md)
 - [Ch.13 前沿瞭望：2026 Codex 生态全景升级](./chapters/ch13_2026_frontier.md)
+- [Ch.14 OpenAI API 开放平台实战 · 把失败日志变成可核对的报告](./chapters/ch14_open_platform.md)
 
 ---
 
@@ -59,8 +60,8 @@
 
 [Read Online (book.pmer.cn/en/codex/)](https://book.pmer.cn/en/codex/) | [Download English PDF](./codex_blue_book_en.pdf) | [Download Chinese PDF](./codex_blue_book_zh.pdf) | [Rules Generator](https://book.pmer.cn/en/generator)
 
-> **Version v1.5.0 · Verified November 26, 2026**  
-> Focuses on deep reasoning, research computing, complex backend and DevOps debugging, covering GPT-6.2 Astra/Sol, GPT-6.1 Terra, Codex CLI 0.172.0, and 0-to-1 delivery.
+> **Version v1.5.0 · Updated December 29, 2026**
+> Focuses on deep reasoning, research computing, complex backend and DevOps debugging, covering GPT-6.3 Astra / GPT-6.2 Sol, GPT-6.1 Terra, Codex CLI 0.179.0, and 0-to-1 delivery.
 >
 > Independently authored by Hunk Wu ([pmer.cn](https://pmer.cn) / [@ai_pmer](https://x.com/ai_pmer)). Not affiliated with or endorsed by the model vendor.
 
@@ -79,6 +80,7 @@
 - [Ch.11 Mobile Extension: Expo Cross-Platform App Development and Cloud Packaging](./en/ch11_expo_mobile.md)
 - [Ch.12 The Final Frontier: Building an Automated Growth Flywheel for a One-Person SaaS](./en/ch12_commercialization.md)
 - [Ch.13 Frontier Watch: The 2026 Codex Ecosystem Overhaul](./en/ch13_2026_frontier.md)
+- [Ch.14 OpenAI API in practice · Turn test failures into verifiable reports](./en/ch14_open_platform.md)
 
 ## Companion Kits & Resources
 

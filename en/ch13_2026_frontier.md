@@ -1,18 +1,18 @@
 ---
-title: "Ch.13 2026 Codex Battle Map: GPT-6.2, Terra & CLI 0.172 Migration | Codex Blue Book"
-description: "Verified November 26, 2026: GPT-6.2 Astra/Sol and GPT-6.1 Terra pricing, Codex CLI 0.172.0 upgrades, Nov 30 & Dec 23 retirements, and 3D workflow."
-lastUpdated: 2026-11-26
+title: "Ch.13 2026 Codex Battle Map: GPT-6.3 Astra, Terra & CLI 0.179 Migration | Codex Blue Book"
+description: "Verified December 20, 2026: GPT-6.3 Astra / GPT-6.2 Sol and GPT-6.1 Terra pricing, Codex CLI 0.179.0 upgrades, Nov 30 & Dec 23 retirements, and 3D workflow."
+lastUpdated: 2026-12-20
 ---
 
-[Index](/en/) | [Prev (Ch.12)](./ch12_commercialization.md) | [中文版](../chapters/ch13_2026_frontier.md)
+[Index](/en/) | [Prev (Ch.12)](./ch12_commercialization.md) | [中文版](../chapters/ch13_2026_frontier.md) | [Next (Ch.14)](./ch14_open_platform.md)
 
 # Ch.13 Frontier Watch: The 2026 Codex Ecosystem Overhaul
 
 > **The Real Problem**: Rapid changes to client entry points, CLI commands, GPT-6.2 / GPT-6.1 Terra rollouts, and upcoming model/endpoint retirements quickly invalidate older guides.
-> **Tangible Output & Takeaway**: November 2026 migration checklist (CLI 0.172.0 checks, lazy MCP startup, per-tool approvals, and Nov 30 / Dec 23 deprecation scans).
+> **Tangible Output & Takeaway**: December 2026 migration checklist (CLI 0.179.0 checks, lazy MCP startup, per-tool approvals, and Nov 30 / Dec 23 deprecation scans).
 > **Viral Screenshot Quote**: *"Tools retool every quarter, but mental models remain your moat. Zero fluff—only an actionable battle map of what deprecated and what to adopt."*
 
-The first twelve chapters built a version-independent orchestration methodology. To execute it safely, you still need current version facts. This edition is verified through **November 26, 2026**, covering the GPT-6.2 Astra/Sol and GPT-6.1 Terra releases, Codex CLI `0.172.0`, and urgent retirement cutoffs.
+The first twelve chapters built a version-independent orchestration methodology. To execute it safely, you still need current version facts. This edition is verified through **December 20, 2026**, covering the GPT-6.3 Astra / GPT-6.2 Sol and GPT-6.1 Terra releases, Codex CLI `0.179.0`, and urgent retirement cutoffs.
 
 ---
 
@@ -24,7 +24,7 @@ Do not panic over frequent tool upgrades. View this transition through the eyes 
 [Pilot Mindset] ──> Your flight manual remains identical: goal-driven execution (takeoff & landing targets)
                       and strict boundary constraints (flight corridors & safe altitudes).
 [Engines] ──> Propulsion upgraded to the latest generation:
-                      - Frontier Flagship Core: "GPT-6.2 Astra" (deep architecture & complex verification);
+                      - Frontier Flagship Core: "GPT-6.3 Astra" (deep architecture & complex verification);
                       - Daily Primary Thrust Engine: "GPT-6.2 Sol" (complex coding);
                       - Visual Reasoning Engine: "GPT-6.1 Terra" (UI audits & computer use);
                       - Auxiliary Cruise Engine: "GPT-6 Luna" (focused, frequent work).
@@ -46,7 +46,7 @@ Complete your November 2026 toolchain health check in 3 steps:
    ```bash
    grep -rnE "gpt-5\.[3456]" ~/.codex/config.toml .
    ```
-2. **Step 2: Check the Installed CLI and Update to 0.172.0+ If Needed**
+2. **Step 2: Check the Installed CLI and Update to 0.179.0+ If Needed**
    Check the installed version first; run the global npm update when ready:
    ```bash
    codex --version
@@ -80,27 +80,31 @@ Check supported sign-in methods and feature access per client; API keys and Chat
 
 ---
 
-## 13.2 GPT-6.2 & GPT-6.1 Terra: Model Selection (November 2026)
+## 13.2 Choosing GPT-6.3 Astra, Sol or Terra
 
-As of **November 26, 2026**, **GPT-6.2 Sol** and **GPT-6.2 Astra** (launched mid-November) are live across Codex, ChatGPT Work, and the API, joined by **GPT-6.1 Terra** (launched late October) for cost-efficient visual reasoning and computer use. Start daily complex coding with `gpt-6.2-sol` (or `gpt-6.1-sol` during migration), escalate hardest architecture work to `gpt-6.2-astra`, run visual UI audits with `gpt-6.1-terra`, and route focused edits to `gpt-6-luna`. [Codex models](https://learn.chatgpt.com/docs/models)
+Use Sol for routine changes. For a multi-module investigation, check [GPT-6.3 Astra](https://developers.openai.com/codex/models) in `/model` before starting `codex -m gpt-6.3-astra`. Omit fixed reasoning effort when using persistent reasoning in the [Responses API](https://developers.openai.com/api/docs/models/gpt-6.3-astra).
 
 | Model ID | Best fit | `reasoning.effort` | Boundary |
 | :--- | :--- | :--- | :--- |
-| `gpt-6.2-astra` | Hardest cross-codebase architecture, implementation, and verification | `low`, `medium`, `high`, `xhigh`, `max` | 1.05M context (922K max input / 128K output); API rejects `none` |
+| `gpt-6.3-astra` | Hardest cross-codebase architecture, implementation, and verification | `low`, `medium`, `high`, `xhigh`, `max` | 1.05M context (922K max input / 128K output); API rejects `none` |
 | `gpt-6.2-sol` | Everyday complex coding and multi-step agent workflows | `low`, `medium`, `high`, `xhigh`, `max` | Current example default; same standard price as `gpt-6.1-sol` |
 | `gpt-6.1-terra` | Visual reasoning, UI screen audits, and Computer Use | `low`, `medium`, `high`, `xhigh`, `max` | Late-October 2026 release; half the standard price of Sol |
 | `gpt-6.1-sol` | Previous Sol baseline (retained for migration comparison) | `low`, `medium`, `high`, `xhigh`, `max` | Use Responses API for tool calling |
-| `gpt-6-luna` | Focused edits, extraction, summaries, and high-volume tasks | `none`, `low`, `medium`, `high`, `xhigh`, `max` | Escalate to Sol or Astra when complexity exceeds scope | Prefer the **Responses API** for tool calling; the bundled `openai-docs` skill has been updated with GPT-6.2 endpoint migration guidance. In the Codex UI, Max/Ultra efforts depend on account settings—Ultra coordinates subagents and is not an API `reasoning.effort` value. [API model catalog](https://developers.openai.com/api/docs/models) · [GPT-6 migration guidance](https://developers.openai.com/api/docs/guides/latest-model)
+| `gpt-6-luna` | Focused edits, extraction, summaries, and high-volume tasks | `none`, `low`, `medium`, `high`, `xhigh`, `max` | Escalate to Sol or Astra when complexity exceeds scope |
 
-**Keep API prices separate from Codex subscription usage.** The table below lists standard text-token API prices per million tokens checked on November 26, 2026. Long-context tiers (>272K), Batch (50% off), Fast (2×), and cache writes follow the [official pricing page](https://developers.openai.com/api/docs/pricing).
+Prefer the **Responses API** for tool calling; the bundled `openai-docs` skill has been updated with GPT-6.2 endpoint migration guidance. In the Codex UI, Max/Ultra efforts depend on account settings—Ultra coordinates subagents and is not an API `reasoning.effort` value. [API model catalog](https://developers.openai.com/api/docs/models) · [GPT-6 migration guidance](https://developers.openai.com/api/docs/guides/latest-model)
+
+**Keep API prices separate from Codex subscription usage.** The table below lists standard text-token API prices per million tokens checked on December 20, 2026. Long-context tiers (>272K), Batch (50% off), Fast (2×), and cache writes follow the [official pricing page](https://developers.openai.com/api/docs/pricing).
 
 | API model | Input | Cached input | Output | Notes |
 | :--- | ---: | ---: | ---: | :--- |
-| `gpt-6.2-astra` | $8.00 | $0.40 | $40.00 | Reduced from initial `gpt-6-astra` ($10/$1/$50); 95% cache read discount |
+| `gpt-6.3-astra` | $8.00 | $0.40 | $40.00 | Above 272K input tokens the whole request costs $16 / $0.80 / $60 per MTok |
 | `gpt-6.2-sol` | $2.00 | $0.10 | $10.00 | Ultrafast promo 3× through Feb 28, 2027 (6× from Mar 1, 2027) |
 | `gpt-6.1-terra` | $1.00 | $0.05 | $5.00 | Cost-efficient vision and computer-use tier |
 | `gpt-6.1-sol` | $2.00 | $0.10 | $10.00 | Retained for comparison; cache write $2.50/MTok standard |
-| `gpt-6-luna` | $0.10 | $0.01 | $0.50 | Fast routing and structured extraction | **Speed is a separate control.** Ultrafast mode for Sol is available on eligible Pro/Enterprise/Edu plans with separate subscription vs. pay-as-you-go multipliers and US/EEA+Switzerland residency options. Benchmark on Standard first before turning Ultrafast on. [Speed and billing](https://learn.chatgpt.com/docs/agent-configuration/speed)
+| `gpt-6-luna` | $0.10 | $0.01 | $0.50 | Fast routing and structured extraction |
+
+**Speed is a separate control.** Ultrafast mode for Sol is available on eligible Pro/Enterprise/Edu plans with separate subscription vs. pay-as-you-go multipliers and US/EEA+Switzerland residency options. Benchmark on Standard first before turning Ultrafast on. [Speed and billing](https://learn.chatgpt.com/docs/agent-configuration/speed)
 
 **Choose a model:**
 
@@ -134,14 +138,17 @@ This sets the local default model only. `--approve-for-me` is an independent per
 | Late October 2026 | API / Codex / Work | **GPT-6.1 Terra** released (visual reasoning & computer use) |
 | Mid-November 2026 | API / Codex / Work | **GPT-6.2 Astra & GPT-6.2 Sol** released |
 | **November 30, 2026** | **API / Platform** | **`/v1/prompts` and Agent Builder deprecated; Evals Dashboard & API read-only** (move prompts into code, evals to Promptfoo, agents to Agents SDK) |
-| **December 23, 2026** | **ChatGPT Work / Codex** | **GPT-5.6 Sol and GPT-5.6 Terra retired**; migrate to `gpt-6.2-sol` / `gpt-6.1-terra` |
-| April 1, 2027 | API | `gpt-5.3-codex`, `gpt-5.4-nano`, and `gpt-5.1` shut down; migrate to `gpt-6-sol` / `gpt-6-luna` | Check [API deprecations](https://developers.openai.com/api/docs/deprecations) and the [Codex changelog](https://learn.chatgpt.com/docs/changelog) to separate interface retirements from API shutdowns.
+| Dec 11, 2026 | API | GPT-6.3 Astra released. Compare cost and pass rate on the same tasks. |
+| Dec 23, 2026 (target) | Work / Codex | [GPT-5.6 Sol and Terra retirement](https://help.openai.com/en/articles/9624314-model-release-notes). Check the models offered by your account. |
+| April 1, 2027 | API | `gpt-5.3-codex`, `gpt-5.4-nano`, and `gpt-5.1` shut down; migrate to `gpt-6-sol` / `gpt-6-luna` |
+
+Check [API deprecations](https://developers.openai.com/api/docs/deprecations) and the [Codex changelog](https://learn.chatgpt.com/docs/changelog) to separate interface retirements from API shutdowns.
 
 ---
 
-## 13.3 Codex CLI: 0.172.0 at This Edition's Cutoff
+## 13.3 Three checks for Codex CLI 0.179.0
 
-The official changelog lists **CLI `0.172.0`** at this edition's **November 26, 2026** cutoff. This is a dated verification; check your local install separately. [Changelog](https://learn.chatgpt.com/docs/changelog)
+In the [December 17 release](https://learn.chatgpt.com/docs/changelog), press `Ctrl+X` then `o` to toggle both sidebars. Expand a command group to inspect each command. Type `/mcp login` to complete a server name and check the target before signing in.
 
 **Key upgrades from `0.163.0` to `0.172.0`:**
 - **Thread-link navigation**: Follow thread links directly from search results and transcripts to open saved sessions and nested subagents.
@@ -371,7 +378,7 @@ export function VendingMachineViewer() {
 
 ## 13.7 Cost and Task-Based Routing
 
-Start everyday complex coding with `gpt-6.2-sol` (or `gpt-6.1-sol` during migration), use `gpt-6.1-terra` for visual audits and computer use, route focused extraction and small edits to `gpt-6-luna`, and evaluate `gpt-6.2-astra` for the hardest cross-app architecture work. Check what your account and client expose, then tune by latency and cost. [Codex models](https://learn.chatgpt.com/docs/models)
+Start everyday complex coding with `gpt-6.2-sol` (or `gpt-6.1-sol` during migration), use `gpt-6.1-terra` for visual audits and computer use, route focused extraction and small edits to `gpt-6-luna`, and evaluate `gpt-6.3-astra` for the hardest cross-app architecture work. Check what your account and client expose, then tune by latency and cost. [Codex models](https://learn.chatgpt.com/docs/models)
 
 If a project uses fallback providers, verify session formats and tool support independently. The companion [Codex Switch](https://github.com/aipmer/codex-switch) is a third-party open-source utility; rely on its current documentation and your own compatibility checks.
 
@@ -390,7 +397,7 @@ codex plugin list
 
 1. Check GPT-6.2 and GPT-6.1 Terra access for your account and workspace in [Codex models](https://learn.chatgpt.com/docs/models).
 2. Scan saved configs for `gpt-5.6` (retiring from Codex on December 23, 2026), `gpt-5.4`, `/v1/prompts` (deprecated November 30, 2026), and `--full-auto`.
-3. If using Hooks or MCP, verify the event-array structure in [Hooks docs](https://learn.chatgpt.com/docs/hooks) and check lazy stdio MCP startup and per-tool approval rules in CLI `0.172.0+`.
+3. If using Hooks or MCP, verify the event-array structure in [Hooks docs](https://learn.chatgpt.com/docs/hooks) and check lazy stdio MCP startup and per-tool approval rules in CLI `0.179.0+`.
 
 ---
 
@@ -398,10 +405,12 @@ codex plugin list
 
 | Symptom | Check |
 | :--- | :--- |
-| GPT-6.2 Sol or Terra is absent from the picker | Check CLI version (0.172.0+), plan, rollout, and workspace administrator settings |
+| GPT-6.2 Sol or Terra is absent from the picker | Check CLI version (0.179.0+), plan, rollout, and workspace administrator settings |
 | `--full-auto` prints a deprecation warning | Use `--sandbox workspace-write` for new non-interactive calls; the old path remains compatible |
 | A configured model is unavailable | Distinguish Codex sign-in from API access and select an available model with `/model` |
-| Hooks do not run | Check the event-array structure and review hook trust with `/hooks` | ---
+| Hooks do not run | Check the event-array structure and review hook trust with `/hooks` |
+
+---
 
 ## 13.9 Principles That Outlast Versions
 
@@ -413,4 +422,4 @@ Keep changing model IDs and CLI options in one place. Check official documentati
 
 ## Related tool channel
 
-For concise updates and setup reminders, visit the [PMER Codex tool channel (Chinese)](https://pmer.cn/ai-tools/codex/#updates). This book's facts are verified through November 26, 2026.
+For concise updates and setup reminders, visit the [PMER Codex tool channel (Chinese)](https://pmer.cn/ai-tools/codex/#updates). This book's facts are verified through December 20, 2026.

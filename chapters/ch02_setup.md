@@ -1,7 +1,7 @@
 ---
-title: "Ch.02 跨端掌控：Codex CLI 0.172 与多端生产力矩阵搭建 | Codex 蓝皮书"
-description: "覆盖 2026 年 11 月 Codex CLI 0.172.0 安装、GPT-6.2 Sol 配置、账单熔断、Codex Switch 多供应商切换与 ChatGPT 桌面端代码模式权限核验。"
-lastUpdated: 2026-11-26
+title: "Ch.02 跨端掌控：Codex CLI 0.179 与多端生产力矩阵搭建 | Codex 蓝皮书"
+description: "覆盖 2026 年 12 月 Codex CLI 0.179.0 安装、GPT-6.2 Sol 配置、账单熔断、Codex Switch 多供应商切换与 ChatGPT 桌面端代码模式权限核验。"
+lastUpdated: 2026-12-20
 ---
 
 [主目录](/) | [上一章 (Ch.01)](./ch01_mindset.md) | [下一章 (Ch.03)](./ch03_sandbox.md) | [English](../en/ch02_setup.md)
@@ -9,7 +9,7 @@ lastUpdated: 2026-11-26
 # Ch.02 跨端掌控：Codex 多端生产力矩阵搭建
 
 > **具体工程麻烦**：新手急着和 AI 对话写代码，本地 Node 依赖错乱、权限没开对、客户端版本过旧，导致终端疯狂报错、白白烧掉几万 Token。  
-> **可运行实战代码与落地收益**：提供基于 2026 年 11 月 CLI 0.172.0 的安装与版本核对方案，ChatGPT 桌面端代码模式（Code Mode）与 Computer Use 权限核验命令，多端联调清单。
+> **可运行实战代码与落地收益**：提供基于 2026 年 12 月 CLI 0.179.0 的安装与版本核对方案，ChatGPT 桌面端代码模式（Code Mode）与 Computer Use 权限核验命令，多端联调清单。
 > **社交传播 / 截图金句**：“AI 编程第一步，先配稳你的指挥舱。别让本地依赖报错吃光你的宝贵 Token。”
 
 很多新手第一天用 Codex，急着直接让 AI 写完整项目，结果 Node 版本不匹配、沙盒权限没开对，终端反复报错，几分钟烧掉几万 Token。做 AI 原生开发，第一步是先把本地“指挥舱”配稳。
@@ -44,7 +44,7 @@ lastUpdated: 2026-11-26
    ```
    浏览器将自动弹出 ChatGPT 登录窗口，登录你的账号完成快速绑定。
 2. **步骤二：确认版本并选择当前模型**
-   先运行 `codex --version`。截至 2026 年 11 月 26 日，官方更新日志列出的 CLI 版本是 `0.172.0`（支持线程深链跳转、斜杠命令 `Tab` 补全与 MCP 懒启动）；本机版本可能不同。[更新日志](https://learn.chatgpt.com/docs/changelog)
+   先运行 `codex --version`，与[官方发布记录](https://learn.chatgpt.com/docs/changelog)核对。12 月 17 日发布的 `0.179.0` 支持逐条展开合并显示的命令。升级后先看 `/status` 和 `/model`，确认工作区权限与可用模型。
    在账号可用时，用以下命令启动 GPT-6.2 Sol；现有 `~/.codex/config.toml` 不会被覆盖：
    ```bash
    codex --version
@@ -184,7 +184,9 @@ winget install OpenAI.ChatGPT
 | `--full-auto` 显示弃用警告 | 旧调用仍走兼容入口 | 新的非交互调用使用 `--sandbox workspace-write` |
 | `SyntaxError: Unexpected token ...` (Node 报错) | 本地 Node.js 版本低于 20 | 运行 `node -v` 检查，使用 `nvm use 20` 或 `nvm install 20` 升级 Node |
 | `Permission denied: Screen Recording` | macOS 未开启屏幕录制权限 | 打开「系统设置 → 隐私与安全性 → 屏幕录制」，将 ChatGPT / Terminal 勾选开启并重启客户端 |
-| `gpt-5.4` 或 `gpt-5.6` 在 Codex 登录态不可用 | `gpt-5.4` 已于 2026-08-31 退役，`gpt-5.6` 将于 2026-12-23 退役 | 检查 `~/.codex/config.toml`，改用 `gpt-6.2-sol` 或 `gpt-6.1-terra` | ---
+| `gpt-5.4` 或 `gpt-5.6` 在 Codex 登录态不可用 | `gpt-5.4` 已于 2026-08-31 退役，`gpt-5.6` 将于 2026-12-23 退役 | 检查 `~/.codex/config.toml`，改用 `gpt-6.2-sol` 或 `gpt-6.1-terra` |
+
+---
 
 [主目录](/) | [上一章 (Ch.01)](./ch01_mindset.md) | [下一章 (Ch.03)](./ch03_sandbox.md) | [English](../en/ch02_setup.md)
 
